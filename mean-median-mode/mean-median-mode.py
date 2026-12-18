@@ -19,9 +19,21 @@ def mean_median_mode(x: list) -> dict:
     else:
         median = x[n//2]
 
-    freq = Counter(x)
-    max_freq = max(freq.values())
-    mode = float(max(freq, key=freq.get))
+    max_freq = 0
+    mode = 0
+    
+    for i in range(len(x)):
+        count = 0
+    
+        for j in range(len(x)):
+            if x[i] == x[j]:
+                count += 1
+    
+        if count > max_freq:
+            max_freq = count
+            mode = x[i]
+    
+    mode = float(mode)
 
     return {
         "mean": mean,
